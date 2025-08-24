@@ -1,0 +1,111 @@
+/* Body with animated neural network background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    text-align: center;
+    background: radial-gradient(circle at center, #000010 0%, #000000 100%);
+    overflow: hidden;
+}
+
+/* Neural network animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: url("https://i.ibb.co/wNpsQv6/neural-network-bg.png");
+    background-size: cover;
+    animation: moveBG 20s linear infinite;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+@keyframes moveBG {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-25%, -25%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Glowing robo heading */
+.heading {
+    font-size: 2.5em;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, #00f5ff, #00ff95, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { text-shadow: 0 0 10px #00f5ff, 0 0 20px #00ff95, 0 0 30px #ff00ff; }
+    to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #00f5ff, 0 0 40px #00ff95; }
+}
+
+/* Login and voting form containers */
+.login-box, .vote-box {
+    margin: 50px auto;
+    width: 350px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* Input and button styles */
+input[type="text"], input[type="password"], button {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+input[type="text"], input[type="password"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+button {
+    background: linear-gradient(90deg, #00f5ff, #00ff95);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #ff00ff, #00f5ff);
+    color: white;
+}
+
+/* Error messages */
+.error {
+    color: #ff5c5c;
+    margin-top: 10px;
+}
+
+/* Radio button styles for vote page */
+input[type="radio"] {
+    transform: scale(1.3);
+    margin-right: 8px;
+}
+label {
+    display: block;
+    padding: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+label:hover {
+    background: rgba(0, 255, 255, 0.1);
+}

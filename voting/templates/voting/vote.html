@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote - SCARDS Election 2025</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1 class="heading">SCARDS ELECTION 2025</h1>
+    <div class="vote-box">
+        <form method="post">
+            {% csrf_token %}
+            {% for post, candidates in candidates_by_post.items %}
+                <h3>{{ post.name }}</h3>
+                {% for candidate in candidates %}
+                    <label>
+                        <input type="radio" name="{{ post.id }}" value="{{ candidate.id }}">
+                        {{ candidate.name }}
+                    </label>
+                {% endfor %}
+            {% endfor %}
+            <button type="submit">Proceed</button>
+        </form>
+    </div>
+</body>
+</html>
